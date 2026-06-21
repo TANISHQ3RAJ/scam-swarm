@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Environment files (contain API keys!)
+.env
+server/.env
+
+# Local Netlify folder
+.netlify
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+server/uploads/
+server/test_report.pdf
+server/testStream.js
+
+# Package lock (regenerated on install)
+package-lock.json
+server/package-lock.json

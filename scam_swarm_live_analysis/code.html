@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Orchestration</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Sora:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#006c71",
+                      "surface-dim": "#10141a",
+                      "on-secondary": "#490080",
+                      "on-background": "#dfe2eb",
+                      "tertiary-fixed": "#ffdada",
+                      "primary-container": "#00f5ff",
+                      "secondary": "#ddb7ff",
+                      "on-tertiary-fixed-variant": "#920028",
+                      "on-primary-fixed-variant": "#004f53",
+                      "surface": "#10141a",
+                      "on-surface": "#dfe2eb",
+                      "inverse-on-surface": "#2d3137",
+                      "surface-container-highest": "#31353c",
+                      "secondary-fixed-dim": "#ddb7ff",
+                      "surface-tint": "#00dce5",
+                      "on-surface-variant": "#b9caca",
+                      "secondary-fixed": "#f0dbff",
+                      "on-error": "#690005",
+                      "inverse-surface": "#dfe2eb",
+                      "surface-bright": "#353940",
+                      "outline-variant": "#3a494a",
+                      "surface-container": "#1c2026",
+                      "tertiary-container": "#ffd3d4",
+                      "inverse-primary": "#00696e",
+                      "on-tertiary-container": "#c40039",
+                      "on-primary": "#003739",
+                      "primary": "#e9feff",
+                      "surface-container-low": "#181c22",
+                      "on-primary-fixed": "#002021",
+                      "primary-fixed-dim": "#00dce5",
+                      "on-secondary-container": "#d6a9ff",
+                      "background": "#10141a",
+                      "on-tertiary-fixed": "#40000c",
+                      "tertiary": "#fff9f8",
+                      "error": "#ffb4ab",
+                      "on-error-container": "#ffdad6",
+                      "surface-variant": "#31353c",
+                      "tertiary-fixed-dim": "#ffb3b6",
+                      "error-container": "#93000a",
+                      "secondary-container": "#6f00be",
+                      "surface-container-high": "#262a31",
+                      "primary-fixed": "#63f7ff",
+                      "on-secondary-fixed-variant": "#6900b3",
+                      "on-tertiary": "#68001a",
+                      "outline": "#849495",
+                      "on-secondary-fixed": "#2c0051",
+                      "surface-container-lowest": "#0a0e14"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "40px",
+                      "panel-gap": "12px",
+                      "unit": "4px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "data-mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Sora"
+                      ],
+                      "headline-sm": [
+                              "Space Grotesk"
+                      ],
+                      "display-lg": [
+                              "Space Grotesk"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ]
+              },
+              "fontSize": {
+                      "data-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0E14; /* Level 1 Void */
+            color: #dfe2eb;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(18, 24, 32, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            background-image: linear-gradient(rgba(18, 24, 32, 0.8), rgba(18, 24, 32, 0.8)), linear-gradient(45deg, rgba(0, 245, 255, 0.3), rgba(221, 183, 255, 0.3));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: inset 0 0 2px rgba(0, 245, 255, 0.1);
+        }
+
+        .glowing-button {
+            background-color: #00f5ff;
+            color: #000000;
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .glowing-button:hover {
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .progress-bar-animated {
+            background: linear-gradient(90deg, #00f5ff, #ddb7ff, #00f5ff);
+            background-size: 200% 100%;
+            animation: moveGradient 2s linear infinite;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        .node-line {
+            background: linear-gradient(to bottom, #00f5ff, rgba(0, 245, 255, 0.1));
+            width: 2px;
+            box-shadow: 0 0 8px rgba(0, 245, 255, 0.5);
+        }
+
+        .spinning-ring {
+            border: 2px solid rgba(0, 245, 255, 0.3);
+            border-top: 2px solid #00f5ff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .terminal-log-entry {
+            animation: glowIn 0.5s ease-out;
+        }
+
+        @keyframes glowIn {
+            0% { text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff; opacity: 0; transform: translateX(-10px); }
+            100% { text-shadow: none; opacity: 1; transform: translateX(0); }
+        }
+
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md flex flex-col min-h-screen">
+<!-- Top Navigation Bar -->
+<nav class="bg-surface/80 backdrop-blur-md w-full top-0 sticky border-b border-outline-variant/30 shadow-[inset_0_1px_0_0_rgba(0,220,229,0.1)] z-50">
+<div class="flex items-center justify-between px-margin-desktop py-unit w-full h-16">
+<div class="flex items-center gap-8">
+<div class="font-display-lg text-display-lg tracking-tighter text-surface-tint">SENTINEL_SHIELD</div>
+<div class="hidden md:flex space-x-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary-container/10 px-3 py-2 rounded-DEFAULT font-headline-sm text-headline-sm" href="#">Network</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary-container/10 px-3 py-2 rounded-DEFAULT font-headline-sm text-headline-sm" href="#">Threats</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-headline-sm text-headline-sm" href="#">Scans</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors hover:bg-primary-container/10 px-3 py-2 rounded-DEFAULT font-headline-sm text-headline-sm" href="#">Archives</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="glowing-button font-label-caps text-label-caps px-4 py-2 rounded-DEFAULT transition-all duration-300 active:scale-95">Launch Dashboard</button>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-outline-variant">
+<img alt="User Analyst Profile" class="w-full h-full object-cover" data-alt="A futuristic avatar of a cybersecurity analyst, wearing sleek tactical gear, softly illuminated by cyan and violet screen glow in a dark control room setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_QuNWyNhWCmgYtTSrtOijz2oQoMFSEQTsb8L629JHsW6PXfpiPXfrsxM5aYTs3crNdcupjwuG5oQD4DJBXmpTmRzBRHYQbA7Smm1Ad5mlk8agQD9Zf6iNROW3YyvkN3Jo1e7QQwWYFhb5H1UDRIkuELh_rs2f33ayZfKATqFC7e3errwvCs0MqL5IjVhN5_dtJ2XtHxEFxDIKr6RGpynz73HW5PKIeQqjGkL1NEA_2pLk1_msFjB7Baxj4gymb3zYsywb4MM72Xo"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Animated Progress Bar -->
+<div class="h-1 w-full progress-bar-animated fixed top-16 z-40"></div>
+<div class="flex flex-1 w-full relative">
+<!-- Side Navigation Bar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-4rem)] w-64 left-0 sticky bg-surface-dim/90 backdrop-blur-xl border-r border-outline-variant/30 shadow-2xl py-gutter space-y-panel-gap z-30 overflow-y-auto">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full bg-surface-container overflow-hidden border border-primary-container">
+<img alt="System Administrator" class="w-full h-full object-cover" data-alt="A stylized portrait of a system administrator, cybernetic enhancements, dramatic moody lighting, sharp contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqCOTE10QQZKCSUBd3T568SedW5br_wxawnS3AjvDE0xi9VfKafth1Y_KiQkt77GrxgjjJpXe-h8OnOQQRpxG4-JGKNTwiB-8ZlqDc6ZRg-aJzmxc5swGxsHIaHwjjNzL8qTQ6Eo23dQEZVuoRsrIzVIH9ey2sbr7AzZT4fSbJ3Vgu-1i9OwsGzyWeeBoW1mOEvdnYx4uhhgoDbgOQmD67dMvTjwdCGgJPI10oofoXyFX0kJgOpPs9UqzyNkV7LhJv3x_HGCwsQcY"/>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-surface-tint">OPERATOR_01</div>
+<div class="font-data-mono text-data-mono text-on-surface-variant">Level 4 Clearance</div>
+</div>
+</div>
+<button class="w-full bg-transparent border border-primary-container text-primary-container hover:bg-primary-container/10 font-label-caps text-label-caps py-2 rounded-DEFAULT transition-all duration-200">NEW_INVESTIGATION</button>
+</div>
+<div class="flex-1 px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest transition-transform duration-200 hover:translate-x-1 font-data-mono text-data-mono" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                    Overview
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container/40 text-secondary-fixed shadow-[0_0_15px_rgba(221,183,255,0.2)] border-r-2 border-secondary font-data-mono text-data-mono" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+                    Incidents
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest transition-transform duration-200 hover:translate-x-1 font-data-mono text-data-mono" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">psychology</span>
+                    Intel
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest transition-transform duration-200 hover:translate-x-1 font-data-mono text-data-mono" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dns</span>
+                    Endpoints
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest transition-transform duration-200 hover:translate-x-1 font-data-mono text-data-mono" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+                    Settings
+                </a>
+</div>
+<div class="mt-auto px-4 space-y-2 pb-4">
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest transition-colors font-data-mono text-data-mono text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">terminal</span>
+                    Terminal
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest transition-colors font-data-mono text-data-mono text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">list_alt</span>
+                    Logs
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:flex-row gap-panel-gap p-margin-mobile md:p-margin-desktop overflow-hidden h-[calc(100vh-4rem)]">
+<!-- Center Panel: Pipeline Visualization -->
+<div class="flex-1 glass-panel rounded-xl flex flex-col p-6 relative overflow-hidden">
+<div class="font-data-mono text-label-caps text-on-surface-variant mb-8 flex justify-between items-center">
+<span>LIVE_ORCHESTRATION</span>
+<span class="text-primary-container animate-pulse">SESSION_ACTIVE</span>
+</div>
+<div class="flex-1 relative flex flex-col items-center justify-center py-10">
+<!-- Vertical Line Connecting Nodes -->
+<div class="absolute top-10 bottom-10 left-1/2 transform -translate-x-1/2 node-line z-0"></div>
+<!-- Nodes Container -->
+<div class="w-full max-w-md relative z-10 flex flex-col justify-between h-full space-y-8">
+<!-- Collector Agent -->
+<div class="bg-surface-container-highest border border-primary-container/30 rounded-lg p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0 border border-primary-container/50">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">Collector Agent</div>
+<div class="font-data-mono text-[12px] text-on-surface-variant">Extracted UPI handle abc@ybl</div>
+</div>
+<div class="font-data-mono text-label-caps text-primary-container">COMPLETE</div>
+</div>
+<!-- Scam Analyzer Agent -->
+<div class="bg-surface-container-highest border border-primary-container/30 rounded-lg p-4 flex items-center gap-4 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center shrink-0 border border-primary-container/50">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface">Scam Analyzer Agent</div>
+<div class="font-data-mono text-[12px] text-on-surface-variant">Pattern match: High Probability</div>
+</div>
+<div class="font-data-mono text-label-caps text-primary-container">COMPLETE</div>
+</div>
+<!-- Verification Agent -->
+<div class="glass-panel border border-primary-container rounded-lg p-4 flex items-center gap-4 relative overflow-hidden shadow-[0_0_15px_rgba(0,245,255,0.2)]">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary-container"></div>
+<div class="w-10 h-10 shrink-0 flex items-center justify-center">
+<div class="spinning-ring"></div>
+</div>
+<div class="flex-1">
+<div class="font-headline-sm text-headline-sm text-primary-container">Verification Agent</div>
+<div class="font-data-mono text-[12px] text-on-surface-variant">Cross-referencing databases...</div>
+</div>
+<div class="font-data-mono text-label-caps text-primary-container animate-pulse">ACTIVE</div>
+</div>
+<!-- Evidence Agent -->
+<div class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-4 flex items-center gap-4 opacity-70">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">pending</span>
+</div>
+<div class="flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface-variant">Evidence Agent</div>
+<div class="font-data-mono text-[12px] text-outline">Awaiting verification...</div>
+</div>
+<div class="font-data-mono text-label-caps text-on-surface-variant">PENDING</div>
+</div>
+<!-- Reporter Agent -->
+<div class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-4 flex items-center gap-4 opacity-70">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">pending</span>
+</div>
+<div class="flex-1">
+<div class="font-headline-sm text-headline-sm text-on-surface-variant">Reporter Agent</div>
+<div class="font-data-mono text-[12px] text-outline">Awaiting evidence...</div>
+</div>
+<div class="font-data-mono text-label-caps text-on-surface-variant">PENDING</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Activity Log -->
+<div class="w-full md:w-1/3 glass-panel rounded-xl flex flex-col overflow-hidden bg-surface-container-lowest">
+<div class="p-4 border-b border-outline-variant/30 flex items-center gap-2 bg-surface-dim">
+<span class="material-symbols-outlined text-primary-container text-[20px]">terminal</span>
+<span class="font-data-mono text-data-mono text-primary-container">SYSTEM_LOG</span>
+</div>
+<div class="flex-1 p-4 overflow-y-auto font-data-mono text-data-mono space-y-2 flex flex-col-reverse" id="terminalLog">
+<!-- Logs will be inserted here -->
+<div class="text-on-surface flex items-center">
+<span class="text-secondary mr-2">&gt;</span>
+<span class="cursor-blink">_</span>
+</div>
+<div class="terminal-log-entry text-on-surface-variant">
+<span class="text-outline mr-2">12:35 PM</span>
+<span class="text-primary-container">— Verifier Agent initiated cross-check.</span>
+</div>
+<div class="terminal-log-entry text-on-surface-variant">
+<span class="text-outline mr-2">12:34 PM</span>
+<span class="text-on-surface">— Scam Analyzer completed pattern matching.</span>
+</div>
+<div class="terminal-log-entry text-on-surface-variant">
+<span class="text-outline mr-2">12:33 PM</span>
+<span class="text-on-surface">— Scam Analyzer Agent engaged.</span>
+</div>
+<div class="terminal-log-entry text-on-surface-variant">
+<span class="text-outline mr-2">12:31 PM</span>
+<span class="text-on-surface">— Collector Agent extracted UPI handle abc@ybl</span>
+</div>
+<div class="terminal-log-entry text-on-surface-variant">
+<span class="text-outline mr-2">12:30 PM</span>
+<span class="text-on-surface">— Collector Agent connected to source stream.</span>
+</div>
+<div class="terminal-log-entry text-on-surface-variant">
+<span class="text-outline mr-2">12:30 PM</span>
+<span class="text-primary-container">— Orchestration initialized.</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Simple script to simulate incoming terminal logs
+        const logContainer = document.getElementById('terminalLog');
+        const newLogs = [
+            "12:36 PM — Querying external threat database...",
+            "12:36 PM — Verification pending response...",
+            "12:37 PM — Partial match found in Node_7."
+        ];
+        let logIndex = 0;
+
+        function addLog() {
+            if (logIndex < newLogs.length) {
+                const cursor = logContainer.firstElementChild; // The line with the cursor
+                
+                const newEntry = document.createElement('div');
+                newEntry.className = 'terminal-log-entry text-on-surface-variant';
+                
+                const timeSpan = document.createElement('span');
+                timeSpan.className = 'text-outline mr-2';
+                const parts = newLogs[logIndex].split(' — ');
+                timeSpan.textContent = parts[0];
+                
+                const textSpan = document.createElement('span');
+                textSpan.className = 'text-primary-container';
+                textSpan.textContent = '— ' + parts[1];
+
+                newEntry.appendChild(timeSpan);
+                newEntry.appendChild(textSpan);
+
+                logContainer.insertBefore(newEntry, cursor.nextSibling);
+                logIndex++;
+                setTimeout(addLog, Math.random() * 3000 + 1000); // Random delay
+            }
+        }
+
+        setTimeout(addLog, 2000);
+    </script>
+</body></html>

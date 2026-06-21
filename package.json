@@ -1,0 +1,9 @@
+{
+  "name": "scam-swarm-ai",
+  "version": "1.0.0",
+  "description": "Scam Swarm AI - Multi-agent fraud investigation dashboard",
+  "private": true,
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
+  }
+}

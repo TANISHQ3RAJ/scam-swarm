@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Scam Swarm | AI Fraud Investigation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Sora:wght@400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#006c71",
+                        "surface-dim": "#10141a",
+                        "on-secondary": "#490080",
+                        "on-background": "#dfe2eb",
+                        "tertiary-fixed": "#ffdada",
+                        "primary-container": "#00f5ff",
+                        "secondary": "#ddb7ff",
+                        "surface": "#10141a",
+                        "on-surface": "#dfe2eb",
+                        "surface-container-highest": "#31353c",
+                        "surface-tint": "#00dce5",
+                        "on-surface-variant": "#b9caca",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dfe2eb",
+                        "outline-variant": "#3a494a",
+                        "surface-container": "#1c2026",
+                        "inverse-primary": "#00696e",
+                        "primary": "#e9feff",
+                        "surface-container-low": "#181c22",
+                        "background": "#10141a",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#31353c",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#262a31",
+                        "primary-fixed": "#63f7ff",
+                        "outline": "#849495",
+                        "surface-container-lowest": "#0a0e14",
+                        "primary-fixed-dim": "#00dce5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "panel-gap": "12px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "body-md": ["Sora"],
+                        "headline-sm": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-caps": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0E14;
+            color: #dfe2eb;
+            overflow-x: hidden;
+            font-family: 'Sora', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(18, 24, 32, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            box-shadow: inset 0 0 0 2px rgba(0, 220, 229, 0.1);
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, rgba(0, 220, 229, 0.3), rgba(221, 183, 255, 0.3));
+        }
+
+        .glow-btn {
+            background-color: #00f5ff;
+            color: #000000;
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn:hover:not(:disabled) {
+            box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .glow-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar-animated {
+            background: linear-gradient(90deg, #00f5ff, #ddb7ff, #00f5ff);
+            background-size: 200% 100%;
+            animation: moveGradient 2s linear infinite;
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        .spinning-ring {
+            border: 2px solid rgba(0, 245, 255, 0.3);
+            border-top: 2px solid #00f5ff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen flex flex-col overflow-x-hidden relative text-white">
+    
+    <!-- STITCH_SHADER_START:ANIMATION_2 -->
+    <div class="fixed inset-0 w-full h-full -z-10" style="display:block; pointer-events: none;">
+        <canvas id="shader-canvas-ANIMATION_2" style="display:block;width:100%;height:100%"></canvas>
+        <script>
+        (function() {
+          const canvas = document.getElementById('shader-canvas-ANIMATION_2');
+
+          function syncSize() {
+            const w = canvas.clientWidth  || 1280;
+            const h = canvas.clientHeight || 720;
+            if (canvas.width !== w || canvas.height !== h) {
+              canvas.width  = w;
+              canvas.height = h;
+            }
+          }
+          if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(syncSize).observe(canvas);
+          }
+          syncSize();
+
+          const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+          if (!gl) return;
+          const vs = `attribute vec2 a_position;
+        varying vec2 v_texCoord;
+        void main() {
+          v_texCoord = a_position * 0.5 + 0.5;
+          gl_Position = vec4(a_position, 0.0, 1.0);
+        }`;
+          const fs = `precision highp float;
+        uniform float u_time;
+        uniform vec2 u_resolution;
+        varying vec2 v_texCoord;
+
+        float hash(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
+        }
+
+        void main() {
+            vec2 uv = (gl_FragCoord.xy * 2.0 - u_resolution.xy) / min(u_resolution.x, u_resolution.y);
+            vec3 color = vec3(0.039, 0.055, 0.078); // #0A0E14
+            
+            // Neural-like grid/nodes
+            vec2 grid = fract(uv * 5.0 + u_time * 0.05);
+            float nodes = smoothstep(0.48, 0.5, 1.0 - length(grid - 0.5));
+            
+            // Faint connections
+            float lines = smoothstep(0.01, 0.0, abs(grid.x - 0.5) * abs(grid.y - 0.5));
+            
+            // Cyber cyan and violet pulses
+            vec3 cyan = vec3(0.0, 0.96, 1.0);
+            vec3 violet = vec3(0.66, 0.33, 0.97);
+            
+            float pulse = sin(u_time * 0.5) * 0.5 + 0.5;
+            color += nodes * cyan * 0.15 * pulse;
+            color += lines * violet * 0.05;
+            
+            // Vignette
+            color *= 1.0 - length(uv) * 0.5;
+
+            gl_FragColor = vec4(color, 1.0);
+        }`;
+          function cs(type, src) {
+            const s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return s;
+          }
+          const prog = gl.createProgram();
+          gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+          gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+          gl.linkProgram(prog);
+          gl.useProgram(prog);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+          const pos = gl.getAttribLocation(prog, 'a_position');
+          gl.enableVertexAttribArray(pos);
+          gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+          const uTime = gl.getUniformLocation(prog, 'u_time');
+          const uRes = gl.getUniformLocation(prog, 'u_resolution');
+          const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+          let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+          window.addEventListener('mousemove', (event) => {
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width && rect.height) {
+              const nx = (event.clientX - rect.left) / rect.width;
+              const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+              mouse.x = nx * canvas.width;
+              mouse.y = ny * canvas.height;
+            }
+          });
+
+          function render(t) {
+            if (typeof ResizeObserver === 'undefined') syncSize();
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            if (uTime) gl.uniform1f(uTime, t * 0.001);
+            if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+            if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            requestAnimationFrame(render);
+          }
+          render(0);
+        })();
+        </script>
+    </div>
+    <!-- STITCH_SHADER_END:ANIMATION_2 -->
+
+    <!-- Navbar -->
+    <nav class="bg-surface/80 backdrop-blur-md w-full top-0 sticky border-b border-outline-variant/30 z-50">
+        <div class="flex items-center justify-between px-margin-desktop py-unit w-full max-w-7xl mx-auto h-16">
+            <div class="flex items-center space-x-8">
+                <span id="navLogo" class="font-display-lg text-headline-sm md:text-display-lg tracking-tighter text-surface-tint cursor-pointer hover:text-primary transition-colors">SCAM SWARM</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="font-data-mono text-label-caps text-on-surface-variant">OPERATOR 01</div>
+                <div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/30">
+                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLL9qKo_EnYBUZN2V7VA9QVswh5YtxLR650v21QXKlw2NCVnuK1OA-EitFIBEpN2AvCYya2D3cogHwMKweiQattZwi5s0K7YMSgndbcE5mt7NVHqvy-FTSSHtXWmnOvSI7-090HL0n3kUNcKfU-CDyiU246xKddP9MVtJAge7Fg_xxOX-NwFSeujwzyw0XCJAYdJdd3mxc-FyVVdcciSeJ1Q_G8GVyO5sYLUIN9I4axUnjKfG-Sz6zKSAtxtD4tlxBtxFPaeVe8D4"/>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Animated Progress Bar (hidden by default) -->
+    <div id="progressBar" class="h-1 w-full progress-bar-animated fixed top-16 z-40 hidden"></div>
+
+    <!-- VIEW 1: LANDING PAGE -->
+    <main id="viewLanding" class="flex-grow flex flex-col items-center justify-center pt-20 px-4 overflow-y-auto">
+        <div class="text-center max-w-4xl mx-auto w-full">
+            <h1 class="font-display-lg text-display-lg md:text-[72px] md:leading-[80px] mb-6 text-white drop-shadow-lg">
+                Scam Swarm
+            </h1>
+            <p class="font-headline-md text-headline-md text-on-surface-variant mb-10 max-w-2xl mx-auto">
+                Your AI Fraud Investigation Team.
+            </p>
+            
+            <div class="glass-panel p-6 rounded-xl w-full max-w-2xl mx-auto mb-8 text-left">
+                <label class="font-data-mono text-label-caps text-primary-container mb-2 block">INPUT SUSPECT DATA</label>
+                <textarea id="suspectDataInput" class="w-full bg-surface-container-highest border border-outline-variant/30 rounded p-4 text-on-surface focus:outline-none focus:border-primary-container font-body-md mb-4" rows="4" placeholder="Paste a URL, email content, or suspicious message here..."></textarea>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                    <button id="btnInitiateScan" class="glow-btn font-data-mono text-data-mono px-8 py-4 rounded-lg w-full text-lg font-bold">
+                        INITIATE SCAN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- VIEW 2: LIVE ANALYSIS ORCHESTRATION -->
+    <main id="viewLive" class="flex-grow hidden flex-col md:flex-row gap-panel-gap p-margin-mobile md:p-margin-desktop min-h-0">
+        <!-- Center Panel -->
+        <div class="flex-1 glass-panel rounded-xl flex flex-col p-6 relative min-h-0">
+            <div class="font-data-mono text-label-caps text-on-surface-variant mb-8 flex justify-between items-center shrink-0">
+                <span>LIVE ORCHESTRATION</span>
+                <span class="text-primary-container animate-pulse">SESSION ACTIVE</span>
+            </div>
+            <div class="flex-1 relative flex flex-col items-center py-4 min-h-0 overflow-y-auto">
+                <div class="w-full max-w-md relative z-10 flex flex-col space-y-4" id="agentNodesContainer">
+                    <!-- Agent nodes will be updated here dynamically -->
+                    
+                    <div id="node-Collector Agent" class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-4 flex items-center gap-4 opacity-70">
+                        <div class="icon-container w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0 border border-outline-variant">
+                            <span class="material-symbols-outlined text-on-surface-variant">pending</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-headline-sm text-headline-sm text-on-surface-variant">Collector Agent</div>
+                            <div class="finding-text font-data-mono text-[12px] text-outline">Awaiting data...</div>
+                        </div>
+                        <div class="status-badge font-data-mono text-label-caps text-on-surface-variant">PENDING</div>
+                    </div>
+
+                    <div id="node-Analyzer Agent" class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-4 flex items-center gap-4 opacity-70">
+                        <div class="icon-container w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0 border border-outline-variant">
+                            <span class="material-symbols-outlined text-on-surface-variant">pending</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-headline-sm text-headline-sm text-on-surface-variant">Analyzer Agent</div>
+                            <div class="finding-text font-data-mono text-[12px] text-outline">Awaiting extraction...</div>
+                        </div>
+                        <div class="status-badge font-data-mono text-label-caps text-on-surface-variant">PENDING</div>
+                    </div>
+
+                    <div id="node-Verifier Agent" class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-4 flex items-center gap-4 opacity-70">
+                        <div class="icon-container w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0 border border-outline-variant">
+                            <span class="material-symbols-outlined text-on-surface-variant">pending</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-headline-sm text-headline-sm text-on-surface-variant">Verifier Agent</div>
+                            <div class="finding-text font-data-mono text-[12px] text-outline">Awaiting data...</div>
+                        </div>
+                        <div class="status-badge font-data-mono text-label-caps text-on-surface-variant">PENDING</div>
+                    </div>
+
+                    <div id="node-Evidence Agent" class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-4 flex items-center gap-4 opacity-70">
+                        <div class="icon-container w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0 border border-outline-variant">
+                            <span class="material-symbols-outlined text-on-surface-variant">pending</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-headline-sm text-headline-sm text-on-surface-variant">Evidence Agent</div>
+                            <div class="finding-text font-data-mono text-[12px] text-outline">Awaiting analysis...</div>
+                        </div>
+                        <div class="status-badge font-data-mono text-label-caps text-on-surface-variant">PENDING</div>
+                    </div>
+
+                    <div id="node-Reporter Agent" class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-4 flex items-center gap-4 opacity-70">
+                        <div class="icon-container w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center shrink-0 border border-outline-variant">
+                            <span class="material-symbols-outlined text-on-surface-variant">pending</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-headline-sm text-headline-sm text-on-surface-variant">Reporter Agent</div>
+                            <div class="finding-text font-data-mono text-[12px] text-outline">Awaiting evidence...</div>
+                        </div>
+                        <div class="status-badge font-data-mono text-label-caps text-on-surface-variant">PENDING</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <!-- Right Panel -->
+        <div class="w-full md:w-1/3 glass-panel rounded-xl flex flex-col min-h-0 bg-surface-container-lowest">
+            <div class="p-4 border-b border-outline-variant/30 flex items-center gap-2 bg-surface-dim shrink-0">
+                <span class="material-symbols-outlined text-primary-container text-[20px]">terminal</span>
+                <span class="font-data-mono text-data-mono text-primary-container">SYSTEM LOG</span>
+            </div>
+            <div class="flex-1 p-4 overflow-y-auto font-data-mono text-[13px] space-y-2 flex flex-col-reverse" id="terminalLog">
+                <div class="text-on-surface flex items-center">
+                    <span class="text-secondary mr-2">&gt;</span>
+                    <span class="cursor-blink">_</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- VIEW 3: VERDICT PAGE -->
+    <main id="viewVerdict" class="flex-grow hidden flex-col p-margin-mobile md:p-margin-desktop gap-panel-gap overflow-y-auto">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2 gap-4 shrink-0">
+            <div>
+                <h1 class="font-display-lg text-headline-md md:text-display-lg text-on-surface">Analysis Verdict</h1>
+                <p id="verdictCaseId" class="font-data-mono text-data-mono text-outline uppercase mt-2">SCAN ID: ...</p>
+            </div>
+            <div id="verdictBadge" class="glass-panel px-4 py-2 rounded-full border-error flex items-center gap-2 pulse-danger">
+                <span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+                <span id="verdictBadgeText" class="font-label-caps text-label-caps text-error tracking-widest uppercase">Immediate Action Required</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-panel-gap">
+            <div class="glass-panel rounded-lg p-6 flex flex-col justify-between col-span-1 border-l-4 border-l-primary-container">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="font-data-mono text-label-caps text-on-surface-variant uppercase">Risk Score</span>
+                    <span class="material-symbols-outlined text-primary-fixed-dim">speed</span>
+                </div>
+                <div id="verdictRiskScore" class="font-display-lg text-display-lg text-on-surface">0/100</div>
+            </div>
+            <div class="glass-panel rounded-lg p-6 flex flex-col justify-between md:col-span-2 border-l-4 border-l-error">
+                <h3 class="font-headline-sm text-headline-sm text-error mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">robot_2</span>
+                    AI Sentinel Recommendation
+                </h3>
+                <p id="verdictRecommendation" class="font-body-md text-on-surface mt-2 text-lg">...</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-panel-gap mt-4 flex-1">
+            <div class="glass-panel rounded-xl p-6 flex flex-col overflow-y-auto max-h-96">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-surface-tint">policy</span>
+                    Evidence Log
+                </h3>
+                <div id="verdictEvidenceList" class="space-y-3"></div>
+            </div>
+
+            <div class="glass-panel rounded-xl p-6 flex flex-col overflow-y-auto max-h-96">
+                <h3 class="font-headline-sm text-headline-sm text-secondary mb-6 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">assignment_late</span>
+                    Draft Complaint Summary
+                </h3>
+                <p id="verdictComplaint" class="font-data-mono text-on-surface whitespace-pre-wrap"></p>
+            </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-end">
+            <button id="btnDownloadReport" class="px-6 py-3 rounded border border-primary-fixed-dim text-primary-fixed-dim font-data-mono text-data-mono font-bold uppercase hover:bg-primary-fixed-dim/10 transition-colors flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">picture_as_pdf</span>
+                Download Report
+            </button>
+            <button class="px-6 py-3 rounded font-data-mono text-data-mono font-bold uppercase text-surface-container-lowest bg-gradient-to-r from-secondary to-primary-fixed-dim shadow-[0_0_15px_rgba(221,183,255,0.4)] transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">restart_alt</span>
+                New Scan
+            </button>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

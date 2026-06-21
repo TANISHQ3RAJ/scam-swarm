@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SENTINEL SHIELD - Results Verdict</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=Sora:wght@400&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#006c71",
+                        "surface-dim": "#10141a",
+                        "on-secondary": "#490080",
+                        "on-background": "#dfe2eb",
+                        "tertiary-fixed": "#ffdada",
+                        "primary-container": "#00f5ff",
+                        "secondary": "#ddb7ff",
+                        "on-tertiary-fixed-variant": "#920028",
+                        "on-primary-fixed-variant": "#004f53",
+                        "surface": "#10141a",
+                        "on-surface": "#dfe2eb",
+                        "inverse-on-surface": "#2d3137",
+                        "surface-container-highest": "#31353c",
+                        "secondary-fixed-dim": "#ddb7ff",
+                        "surface-tint": "#00dce5",
+                        "on-surface-variant": "#b9caca",
+                        "secondary-fixed": "#f0dbff",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dfe2eb",
+                        "surface-bright": "#353940",
+                        "outline-variant": "#3a494a",
+                        "surface-container": "#1c2026",
+                        "tertiary-container": "#ffd3d4",
+                        "inverse-primary": "#00696e",
+                        "on-tertiary-container": "#c40039",
+                        "on-primary": "#003739",
+                        "primary": "#e9feff",
+                        "surface-container-low": "#181c22",
+                        "on-primary-fixed": "#002021",
+                        "primary-fixed-dim": "#00dce5",
+                        "on-secondary-container": "#d6a9ff",
+                        "background": "#10141a",
+                        "on-tertiary-fixed": "#40000c",
+                        "tertiary": "#fff9f8",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#31353c",
+                        "tertiary-fixed-dim": "#ffb3b6",
+                        "error-container": "#93000a",
+                        "secondary-container": "#6f00be",
+                        "surface-container-high": "#262a31",
+                        "primary-fixed": "#63f7ff",
+                        "on-secondary-fixed-variant": "#6900b3",
+                        "on-tertiary": "#68001a",
+                        "outline": "#849495",
+                        "on-secondary-fixed": "#2c0051",
+                        "surface-container-lowest": "#0a0e14"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "panel-gap": "12px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["JetBrains Mono"],
+                        "body-md": ["Sora"],
+                        "headline-sm": ["Space Grotesk"],
+                        "display-lg": ["Space Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0E14; /* Level 1 Void Base */
+            color: #dfe2eb;
+            font-family: 'Sora', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background-color: rgba(18, 24, 32, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            box-shadow: inset 0 0 2px 0 rgba(0, 220, 229, 0.1);
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            z-index: -1;
+            margin: -1px;
+            border-radius: inherit;
+            background: linear-gradient(45deg, rgba(0, 220, 229, 0.3), rgba(221, 183, 255, 0.3));
+        }
+
+        .pulse-danger {
+            animation: pulse-danger 2s infinite;
+        }
+
+        @keyframes pulse-danger {
+            0% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 180, 171, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0); }
+        }
+
+        .glow-button {
+            background-color: #00f5ff;
+            color: #000000;
+            box-shadow: 0 0 10px 0 rgba(0, 245, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-button:hover {
+            box-shadow: 0 0 15px 0 rgba(0, 245, 255, 0.6);
+            transform: translateY(-1px);
+        }
+
+        /* Speedometer Styles */
+        .gauge-container {
+            position: relative;
+            width: 280px;
+            height: 140px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin: 0 auto;
+        }
+
+        .gauge-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 20px solid #1c2026;
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+            transform: rotate(135deg);
+        }
+
+        .gauge-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 20px solid transparent;
+            border-top-color: #ffb4ab;
+            border-right-color: #ffb4ab;
+            transform: rotate(-45deg);
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 0 10px rgba(255, 180, 171, 0.5));
+        }
+
+        .gauge-center {
+            position: absolute;
+            bottom: -20px;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex text-on-surface">
+<!-- JSON Component: SideNavBar -->
+<nav class="bg-surface-dim/90 backdrop-blur-xl h-screen w-64 left-0 sticky border-r border-outline-variant/30 shadow-2xl flex flex-col py-gutter space-y-panel-gap hidden md:flex z-50">
+<div class="px-gutter mb-6">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full border border-primary-fixed-dim/30 object-cover" data-alt="Futuristic glowing avatar placeholder for a system administrator in a dark, high-contrast command center UI setting. Cyan accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzf-_oWx1tVKia9Nk4HhnNstmISRTvE5ynC9XpGMLTGqp7L2_3t_S11STfpEV03bqbMPqOruxstYHY9YYXnZxEC_Mh0d7K5x34RXF5TrDewEglcDykrvCxSMps05cBi1WA4LbD052tbjDX7dIAjy-yUQKxMZhugebA5s9qR7HxPHJFoLzoj_8cqLU3P3qBmgdEqF2dYRcAd1T1qXbe4XXss0a0nF2yVig7RzSYj2jH1mdJAp39IyyPrsChz-tVSMgg201QMNlIyjU"/>
+<div>
+<h2 class="font-data-mono text-data-mono text-surface-tint">OPERATOR_01</h2>
+<p class="font-data-mono text-label-caps text-on-surface-variant/70">Level 4 Clearance</p>
+</div>
+</div>
+</div>
+<div class="px-gutter pb-4">
+<button class="w-full glow-button py-2 rounded font-data-mono text-data-mono font-bold flex items-center justify-center gap-2 uppercase">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                NEW_INVESTIGATION
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto px-4 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-data-mono text-data-mono">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-secondary-container/40 text-secondary-fixed shadow-[0_0_15px_rgba(221,183,255,0.2)] border-r-2 border-secondary hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+<span class="font-data-mono text-data-mono">Incidents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-data-mono text-data-mono">Intel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dns</span>
+<span class="font-data-mono text-data-mono">Endpoints</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-data-mono text-data-mono">Settings</span>
+</a>
+</div>
+<div class="mt-auto px-4 space-y-2 pt-4 border-t border-outline-variant/30">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-data-mono text-data-mono">Terminal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant/70 hover:text-on-surface hover:bg-surface-container-highest hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-data-mono text-data-mono">Logs</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col min-h-screen relative">
+<!-- JSON Component: TopNavBar (Mobile Only / Content Context) -->
+<header class="bg-surface/80 backdrop-blur-md w-full top-0 sticky border-b border-outline-variant/30 shadow-[inset_0_1px_0_0_rgba(0,220,229,0.1)] z-40 md:hidden flex items-center justify-between px-margin-mobile py-unit">
+<div class="font-display-lg text-headline-sm tracking-tighter text-surface-tint">SENTINEL_SHIELD</div>
+<div class="flex items-center gap-4">
+<button class="text-primary"><span class="material-symbols-outlined">menu</span></button>
+</div>
+</header>
+<div class="p-margin-mobile md:p-margin-desktop flex-1 flex flex-col gap-panel-gap">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+<div>
+<h1 class="font-display-lg text-headline-md md:text-display-lg text-on-surface">Analysis Verdict</h1>
+<p class="font-data-mono text-data-mono text-outline uppercase mt-2">SCAN_ID: 0x89F4 • Target: upi-verify-portal.in</p>
+</div>
+<div class="glass-panel px-4 py-2 rounded-full border-error flex items-center gap-2 pulse-danger">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-label-caps text-label-caps text-error tracking-widest uppercase">Immediate Action Required</span>
+</div>
+</div>
+<!-- Top Center: Gauge -->
+<div class="glass-panel rounded-xl p-8 flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Background subtle grid -->
+<div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(#00dce5 1px, transparent 1px), linear-gradient(90deg, #00dce5 1px, transparent 1px); background-size: 20px 20px;"></div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface-variant mb-6 z-10">Threat Probability</h3>
+<div class="gauge-container z-10">
+<div class="gauge-background"></div>
+<div class="gauge-fill" style="transform: rotate(124.2deg);"></div> <!-- 94% rotation calculation: -45 + (180 * 0.94) -->
+<div class="gauge-center">
+<span class="font-display-lg text-display-lg text-error block leading-none">94%</span>
+<span class="font-label-caps text-label-caps text-error tracking-widest uppercase mt-2 block">HIGH RISK</span>
+</div>
+</div>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-panel-gap">
+<div class="glass-panel rounded-lg p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<span class="font-data-mono text-label-caps text-on-surface-variant uppercase">Domain Age</span>
+<span class="material-symbols-outlined text-primary-fixed-dim">history</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">2 Days</div>
+<div class="h-1 w-full bg-surface-container mt-4 rounded-full overflow-hidden">
+<div class="h-full bg-error w-1/12"></div>
+</div>
+</div>
+<div class="glass-panel rounded-lg p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<span class="font-data-mono text-label-caps text-on-surface-variant uppercase">Trust Score</span>
+<span class="material-symbols-outlined text-primary-fixed-dim">verified_user</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">12<span class="text-headline-sm text-outline">/100</span></div>
+<div class="h-1 w-full bg-surface-container mt-4 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[12%]"></div>
+</div>
+</div>
+<div class="glass-panel rounded-lg p-6 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-4">
+<span class="font-data-mono text-label-caps text-on-surface-variant uppercase">Indicators Found</span>
+<span class="material-symbols-outlined text-primary-fixed-dim">troubleshoot</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">7</div>
+<div class="h-1 w-full bg-surface-container mt-4 rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed-dim w-full opacity-50"></div>
+</div>
+</div>
+</div>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-panel-gap mt-4">
+<!-- Left: Evidence Panel -->
+<div class="lg:col-span-7 glass-panel rounded-xl p-6 flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-surface-tint">policy</span>
+                        Evidence Log
+                    </h3>
+<div class="space-y-3 flex-1">
+<!-- Evidence Row 1 -->
+<div class="bg-surface-container-low border border-error/30 rounded-lg p-4 flex items-start gap-4 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-error mt-1">gpp_bad</span>
+<div>
+<h4 class="font-data-mono text-data-mono text-error">Mismatched UPI VPA</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm">Resolved VPA does not align with claimed banking institution records.</p>
+</div>
+</div>
+<!-- Evidence Row 2 -->
+<div class="bg-surface-container-low border border-error/30 rounded-lg p-4 flex items-start gap-4 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-error mt-1">speed</span>
+<div>
+<h4 class="font-data-mono text-data-mono text-error">High-frequency phishing patterns</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm">Heuristics match known OTP harvesting frameworks.</p>
+</div>
+</div>
+<!-- Evidence Row 3 -->
+<div class="bg-surface-container-low border border-surface-tint/30 rounded-lg p-4 flex items-start gap-4 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-surface-tint mt-1">dns</span>
+<div>
+<h4 class="font-data-mono text-data-mono text-surface-tint">Suspicious Registrar</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-sm">Domain registered via high-risk, anonymous proxy service.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right: AI Verdict -->
+<div class="lg:col-span-5 glass-panel rounded-xl p-6 border-l-4 border-l-error flex flex-col relative overflow-hidden">
+<div class="absolute -right-10 -top-10 opacity-5">
+<span class="material-symbols-outlined text-[200px]">smart_toy</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-error mb-4 flex items-center gap-2 z-10">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">robot_2</span>
+                        AI Sentinel Verdict
+                    </h3>
+<div class="bg-error-container/20 rounded-lg p-6 mb-6 border border-error/50 z-10 flex-1">
+<p class="font-body-md text-body-md text-error-container font-bold mb-4">CRITICAL: Potential UPI Fraud detected.</p>
+<p class="font-data-mono text-data-mono text-on-surface mb-4 leading-relaxed">
+                            Neural analysis indicates a 94% probability of credential harvesting. The structural layout and underlying scripts perfectly mirror known banking trojan interfaces.
+                        </p>
+<div class="p-4 bg-surface-container-lowest rounded border-l-2 border-primary-fixed-dim">
+<p class="font-data-mono text-label-caps text-primary-fixed-dim uppercase">Recommendation</p>
+<p class="font-body-md text-body-md text-on-surface mt-1">Do not share OTP or banking credentials. Block communication immediately.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline -->
+<div class="glass-panel rounded-xl p-6 mt-4">
+<details class="group">
+<summary class="flex items-center justify-between cursor-pointer list-none">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">timeline</span>
+                            Investigation Timeline
+                        </h3>
+<span class="material-symbols-outlined text-outline transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="mt-6 pl-4 border-l-2 border-outline-variant/30 space-y-6 relative">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-primary-fixed-dim shadow-[0_0_8px_#00dce5]"></div>
+<p class="font-data-mono text-label-caps text-outline mb-1">14:02:11 UTC</p>
+<p class="font-body-md text-body-md text-on-surface">URL submitted by external sensor network.</p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-primary-fixed-dim shadow-[0_0_8px_#00dce5]"></div>
+<p class="font-data-mono text-label-caps text-outline mb-1">14:02:15 UTC</p>
+<p class="font-body-md text-body-md text-on-surface">Automated DOM analysis initiated. <span class="font-data-mono text-xs bg-surface-container px-2 py-1 rounded text-surface-tint">Agent: DOM_PARSER_V2</span></p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative">
+<div class="absolute -left-[23px] top-1 w-3 h-3 rounded-full bg-error shadow-[0_0_8px_#ffb4ab]"></div>
+<p class="font-data-mono text-label-caps text-error mb-1">14:02:45 UTC</p>
+<p class="font-body-md text-body-md text-on-surface">Heuristic engine flagged credential forms. Scan elevated to critical.</p>
+</div>
+</div>
+</details>
+</div>
+<!-- Footer Actions -->
+<div class="mt-8 flex flex-col sm:flex-row gap-4 justify-end">
+<button class="px-6 py-3 rounded border border-primary-fixed-dim text-primary-fixed-dim font-data-mono text-data-mono font-bold uppercase hover:bg-primary-fixed-dim/10 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                    Download Report
+                </button>
+<button class="px-6 py-3 rounded font-data-mono text-data-mono font-bold uppercase text-surface-container-lowest bg-gradient-to-r from-secondary to-primary-fixed-dim shadow-[0_0_15px_rgba(221,183,255,0.4)] hover:shadow-[0_0_20px_rgba(0,220,229,0.6)] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">security_update_warning</span>
+                    Report to Cybercrime
+                </button>
+</div>
+</div>
+</main>
+<script>
+        // Simple animation script to ensure the gauge initializes after load
+        document.addEventListener('DOMContentLoaded', () => {
+            const gauge = document.querySelector('.gauge-fill');
+            if(gauge) {
+                // Force reflow
+                void gauge.offsetWidth;
+                gauge.style.transform = 'rotate(124.2deg)';
+            }
+        });
+    </script>
+</body></html>
